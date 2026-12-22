@@ -4,86 +4,341 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1d4ed8">
-  <meta name="description" content="StreetEye giúp người đi xe máy xem trước điểm nguy hiểm, nhận ra ngã rẽ và chia sẻ tình trạng mặt đường. Khám phá bản mẫu tương tác của nhóm.">
+  <meta name="description" content="StreetEye giúp người đi xe máy xem trước ổ gà, điểm ngập, nhận biết ngã rẽ qua ảnh mốc thực tế và nghe cảnh báo giọng nói tiếng Việt trên Android 13.">
   <title>StreetEye · Thấy trước đường xấu – đi an tâm hơn</title>
   <link rel="icon" href="./assets/mark.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body id="dau-trang">
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
+
   <header class="topbar">
     <div class="wrap nav">
-      <a class="brand" href="#dau-trang" aria-label="StreetEye – đầu trang"><img src="./assets/brand.png" alt="StreetEye" width="196" height="44"></a>
+      <a class="brand" href="#dau-trang" aria-label="StreetEye – đầu trang">
+        <img src="./assets/brand.png" alt="StreetEye" width="196" height="44">
+      </a>
       <nav aria-label="Điều hướng chính">
         <a href="#hanh-trinh">Tính năng</a>
-        <a href="#thiet-ke">Thiết kế</a>
-        <a class="nav-proto" href="https://www.figma.com/proto/skGtZoREBpTuVq56LU25aM/StreetEye-UI-draft?page-id=0%3A1&amp;node-id=17-1410&amp;starting-point-node-id=17%3A1410">Mở prototype <span aria-hidden="true">↗</span></a>
+        <a href="#anh-ung-dung">Ảnh APK</a>
+        <a href="#cai-dat">Cài đặt Android 13</a>
+        <a href="#phan-hoi">Phản hồi</a>
+        <a class="nav-cta" data-apk-cta href="#cai-dat">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+          <span data-apk-cta-label>Tải APK v1.0.0+1</span>
+        </a>
       </nav>
     </div>
   </header>
+
   <main id="noi-dung">
+    <!-- Hero: Giữ nhận diện bản đồ xanh & radar từ Assignment 2, nâng cấp cho phát hành APK -->
     <section class="wrap hero" aria-labelledby="slogan">
       <div class="hero-text">
-        <p class="status"><i aria-hidden="true"></i> Bản mẫu tương tác · v0.3</p>
         <h1 id="slogan">Thấy trước<br>đường xấu<span class="sr"> – </span><span class="accent">đi an tâm hơn<span class="dot">.</span></span></h1>
-        <p class="intro">Ổ gà, đoạn ngập hay một ngã rẽ khó thấy có thể khiến bạn trở tay không kịp. StreetEye giúp người đi xe máy xem trước mặt đường và nghe cảnh báo khi đến gần.</p>
+        <p class="intro">Ổ gà, đoạn ngập hay ngã rẽ khó nhìn khiến người đi xe máy dễ trở tay không kịp. StreetEye cho bạn xem trước tình trạng mặt đường, nghe cảnh báo tiếng Việt trước 50–100 m và nhận ra đúng chỗ rẽ qua mốc quen thuộc.</p>
+
         <div class="actions">
-          <a class="button primary" href="https://www.figma.com/proto/skGtZoREBpTuVq56LU25aM/StreetEye-UI-draft?page-id=0%3A1&amp;node-id=17-1410&amp;starting-point-node-id=17%3A1410">Thử chuyến đi <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="https://www.behance.net/gallery/258960639/StreetEye">Xem case study <span aria-hidden="true">↗</span></a>
+          <a class="button primary" data-apk-cta href="#cai-dat">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+            <span data-apk-cta-label>Tải APK v1.0.0+1</span>
+          </a>
+          <a class="button secondary" href="#cai-dat">Xem hướng dẫn cài Android 13</a>
         </div>
+
+        <dl class="release-meta" aria-label="Thông số bản phát hành">
+          <div>
+            <dt>Phiên bản</dt>
+            <dd data-release-version>v1.0.0+1</dd>
+          </div>
+          <div>
+            <dt>Tương thích</dt>
+            <dd data-target-android>Android 13 (API 33)</dd>
+          </div>
+          <div>
+            <dt>Khu vực thử nghiệm</dt>
+            <dd data-release-stage>Quận 10 &amp; ĐHQG TP.HCM</dd>
+          </div>
+        </dl>
+
+        <p class="pending-note" data-apk-pending-note>
+          Liên kết tải tệp APK cuối cùng sẽ được kích hoạt tại <code>release-config.js</code> ngay sau khi hoàn tất bản build phát hành.
+        </p>
       </div>
+
       <figure class="hero-stage">
         <div class="stage-map" aria-hidden="true"></div>
         <div class="beacon" aria-hidden="true"><i></i></div>
-        <div class="device hero-device"><img src="./assets/navigation.png" alt="Màn hình dẫn đường chỉ chỗ rẽ bằng ảnh cây xăng và báo ổ gà cách 80 mét." width="390" height="844"></div>
-        <figcaption><span class="locator" aria-hidden="true">⌖</span> <span>Tuyến minh họa<strong>Quận 10, TP.HCM</strong></span></figcaption>
+        <div class="device hero-device">
+          <img
+            data-shot-img="heroNavigation"
+            src="./assets/navigation.png"
+            alt="Màn hình dẫn đường chỉ chỗ rẽ bằng ảnh cây xăng và báo ổ gà cách 80 mét."
+            width="390"
+            height="844"
+          >
+        </div>
+        <figcaption>
+          <svg class="icon locator-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>
+          <span>
+            <span data-shot-badge="heroNavigation">Minh họa thiết kế v0.3 · chờ ảnh chụp APK thật</span>
+            <strong>Quận 10 &amp; ĐHQG TP.HCM</strong>
+          </span>
+        </figcaption>
       </figure>
     </section>
 
+    <!-- Core product journey (3 chặng sử dụng) -->
     <section class="journey" id="hanh-trinh" aria-labelledby="journey-title">
       <div class="wrap">
         <h2 id="journey-title">StreetEye trong một chuyến đi</h2>
-        <p class="section-intro">Chọn từng chặng để xem giao diện trên tuyến minh họa đến Đại học Bách khoa, Cơ sở 1.</p>
+        <p class="section-intro">Chọn từng chặng để xem cách ứng dụng hỗ trợ người đi xe máy trước, trong và sau khi dừng xe trên tuyến đến Đại học Bách khoa.</p>
         <div class="walkthrough">
           <fieldset class="choices">
-            <legend class="sr">Chọn màn hình minh họa</legend>
+            <legend class="sr">Chọn màn hình theo chặng di chuyển</legend>
             <label class="choice">
               <input type="radio" name="chang" id="chuan-bi" checked>
-              <span class="choice-text"><span class="phase">Trước khi đi</span><strong>Chọn tuyến, xem điểm nguy hiểm</strong><span>So sánh quãng đường và các điểm đã được ghi nhận. Bạn có thể chọn tuyến dài hơn một chút để tránh đoạn ngập.</span></span>
+              <span class="choice-text">
+                <span class="phase">Trước khi đi</span>
+                <strong>Xem trước tuyến, ghim nguy hiểm và so sánh lộ trình</strong>
+                <span>Các ghim gần nhau tự gom cụm khi thu nhỏ và tách rõ điểm đã xác thực với điểm chờ xác thực. Bạn có thể chuyển sang tuyến dài hơn 2 phút để tránh đoạn ngập.</span>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="chang" id="dan-duong">
+              <span class="choice-text">
+                <span class="phase">Đang di chuyển</span>
+                <strong>Cảnh báo giọng nói 50–100 m và thẻ ảnh mốc ngã rẽ</strong>
+                <span>Phát giọng nói tiếng Việt ngay cả khi tắt màn hình hoặc đang nghe nhạc. Thẻ ảnh ngã rẽ tự thu gọn sau khi rẽ, và tự chuyển sang chỉ dẫn chữ rõ ràng khi thiếu ảnh hoặc mất mạng.</span>
+              </span>
             </label>
             <label class="choice">
               <input type="radio" name="chang" id="bao-nhanh">
-              <span class="choice-text"><span class="phase">Trên đường</span><strong>Báo nhanh tình trạng mặt đường</strong><span>Chọn ổ gà, ngập nước hoặc công trình. StreetEye gắn vị trí vào báo cáo để những người đi sau có thêm thông tin.</span></span>
+              <span class="choice-text">
+                <span class="phase">Trên đường</span>
+                <strong>Báo nhanh một chạm, tự lưu khi mất sóng</strong>
+                <span>Nút báo lớn đặt trong vùng ngón tay cái giúp ghi nhận ổ gà, ngập nước hoặc công trình mà không gây mất tập trung. Mất mạng thì dữ liệu được lưu SQLite và tự gửi lại đúng một lần.</span>
+              </span>
             </label>
             <label class="choice">
               <input type="radio" name="chang" id="xem-lai">
-              <span class="choice-text"><span class="phase">Sau chuyến đi</span><strong>Xem lại những lần xe xóc</strong><span>Khi đã dừng xe, bạn có thể xác nhận một cú xóc là ổ gà, bỏ qua ghi nhận sai hoặc bổ sung ảnh.</span></span>
+              <span class="choice-text">
+                <span class="phase">Sau chuyến đi</span>
+                <strong>Xem lại các lần xe xóc để xác nhận hoặc bỏ qua</strong>
+                <span>Cảm biến gia tốc lọc nhiễu theo tốc độ và độ cố định điện thoại, chỉ gửi cộng đồng những điểm bạn chủ động xác nhận sau khi đã dừng xe an toàn.</span>
+              </span>
             </label>
           </fieldset>
+
           <div class="preview">
-            <figure class="screen route"><img loading="lazy" src="./assets/route.png" alt="Màn hình xem trước tuyến 15 phút với ba điểm nguy hiểm và một tuyến thay thế 17 phút." width="390" height="844"><figcaption>Xem trước tuyến</figcaption></figure>
-            <figure class="screen flag"><img loading="lazy" src="./assets/flag.png" alt="Màn hình báo nhanh với các lựa chọn ổ gà, ngập nước, công trình và loại khác." width="390" height="844"><figcaption>Báo nhanh</figcaption></figure>
-            <figure class="screen review"><img loading="lazy" src="./assets/review.png" alt="Màn hình xem lại chuyến đi với danh sách các lần xóc để xác nhận hoặc bỏ qua." width="390" height="844"><figcaption>Xem lại chuyến đi</figcaption></figure>
+            <figure class="screen route">
+              <img loading="lazy" data-shot-img="routePreview" src="./assets/route.png" alt="Màn hình xem trước tuyến 15 phút với ba điểm nguy hiểm và một tuyến thay thế 17 phút." width="390" height="844">
+              <figcaption>
+                <strong>Xem trước tuyến</strong>
+                <span class="shot-pill" data-shot-badge="routePreview">Minh họa thiết kế v0.3 · chờ ảnh chụp APK thật</span>
+              </figcaption>
+            </figure>
+            <figure class="screen nav-shot">
+              <img loading="lazy" data-shot-img="heroNavigation" src="./assets/navigation.png" alt="Màn hình dẫn đường hiển thị thẻ mốc ngã rẽ và thanh báo ổ gà phía trước 80 mét." width="390" height="844">
+              <figcaption>
+                <strong>Dẫn đường &amp; thẻ mốc</strong>
+                <span class="shot-pill" data-shot-badge="heroNavigation">Minh họa thiết kế v0.3 · chờ ảnh chụp APK thật</span>
+              </figcaption>
+            </figure>
+            <figure class="screen flag">
+              <img loading="lazy" data-shot-img="quickFlag" src="./assets/flag.png" alt="Màn hình báo nhanh với các lựa chọn ổ gà, ngập nước, công trình và loại khác." width="390" height="844">
+              <figcaption>
+                <strong>Báo nhanh một chạm</strong>
+                <span class="shot-pill" data-shot-badge="quickFlag">Minh họa thiết kế v0.3 · chờ ảnh chụp APK thật</span>
+              </figcaption>
+            </figure>
+            <figure class="screen review">
+              <img loading="lazy" data-shot-img="postRide" src="./assets/review.png" alt="Màn hình xem lại chuyến đi với danh sách các lần xóc để xác nhận hoặc bỏ qua." width="390" height="844">
+              <figcaption>
+                <strong>Xem lại chuyến đi</strong>
+                <span class="shot-pill" data-shot-badge="postRide">Minh họa thiết kế v0.3 · chờ ảnh chụp APK thật</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="wrap design" id="thiet-ke" aria-labelledby="design-title">
-      <div>
-        <p class="overline">Quá trình thiết kế</p>
-        <h2 id="design-title">Khi các ghim che nhau trên bản đồ</h2>
-        <p>Trong lần thử đầu với ba người tham gia, một người cho biết các ghim lớn, nằm sát nhau nên khó đọc. Nhóm đã gom các điểm gần nhau khi thu nhỏ bản đồ và cho phép phóng to để xem từng điểm.</p>
-        <a class="text-link" href="https://www.behance.net/gallery/258960639/StreetEye">Đọc case study trên Behance <span aria-hidden="true">↗</span></a>
+    <!-- Actual APK Screenshots Gallery (Honest slots configured via release-config.js) -->
+    <section class="wrap gallery" id="anh-ung-dung" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <h2 id="gallery-title">Ảnh màn hình ứng dụng Android</h2>
+        <p class="section-intro" data-gallery-status>
+          Đã chuẩn bị 4 khung ảnh chụp màn hình APK thật trên Android 13. Hiện hiển thị ảnh thiết kế v0.3 tương ứng cho các khung chưa chụp thiết bị.
+        </p>
       </div>
-      <aside class="release" aria-labelledby="release-title">
-        <span class="release-icon" aria-hidden="true">⌖</span>
-        <h3 id="release-title">Hiện đang ở giai đoạn prototype</h3>
-        <p>Bản Figma dùng dữ liệu minh họa tại Quận 10 và ĐHQG TP.HCM. Bạn có thể thử cả chuyến đi và bước xác nhận sau khi đến nơi.</p>
-        <a class="text-link" href="https://www.figma.com/proto/skGtZoREBpTuVq56LU25aM/StreetEye-UI-draft?page-id=0%3A1&amp;node-id=7-572&amp;starting-point-node-id=7%3A572">Thử xem lại chuyến đi <span aria-hidden="true">↗</span></a>
+
+      <div class="shot-grid">
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img loading="lazy" data-shot-img="routePreview" src="./assets/route.png" alt="Xem trước lộ trình và tổng hợp điểm nguy hiểm" width="390" height="844">
+          </div>
+          <figcaption>
+            <span class="shot-pill" data-shot-badge="routePreview">Minh họa thiết kế v0.3 · chờ ảnh chụp APK thật</span>
+            <h3>1. Xem trước tuyến &amp; gom cụm ghim</h3>
+            <p>Hiển thị lộ trình, khoảng cách, thời gian dự kiến, điểm đã xác thực/chờ xác thực và tuyến tránh ngập.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img loading="lazy" data-shot-img="heroNavigation" src="./assets/navigation.png" alt="Dẫn đường với thẻ ảnh mốc ngã rẽ và cảnh báo ổ gà" width="390" height="844">
+          </div>
+          <figcaption>
+            <span class="shot-pill" data-shot-badge="heroNavigation">Minh họa thiết kế v0.3 · chờ ảnh chụp APK thật</span>
+            <h3>2. Dẫn đường &amp; thẻ mốc ngã rẽ</h3>
+            <p>Thẻ ảnh tự xuất hiện trước chỗ rẽ, tự ẩn sau khi rẽ xong và fallback sang chỉ dẫn chữ nếu thiếu ảnh.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img loading="lazy" data-shot-img="quickFlag" src="./assets/flag.png" alt="Báo nhanh điểm nguy hiểm một chạm" width="390" height="844">
+          </div>
+          <figcaption>
+            <span class="shot-pill" data-shot-badge="quickFlag">Minh họa thiết kế v0.3 · chờ ảnh chụp APK thật</span>
+            <h3>3. Báo nhanh một chạm</h3>
+            <p>Chọn loại nguy hiểm trong 4 giây hoặc để tự gắn nhãn mặc định, an toàn khi dừng đèn đỏ.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <div class="shot-frame">
+            <img loading="lazy" data-shot-img="postRide" src="./assets/review.png" alt="Xem lại danh sách cú xóc cuối chuyến đi" width="390" height="844">
+          </div>
+          <figcaption>
+            <span class="shot-pill" data-shot-badge="postRide">Minh họa thiết kế v0.3 · chờ ảnh chụp APK thật</span>
+            <h3>4. Xem lại cuối chuyến</h3>
+            <p>Xác nhận hoặc bỏ qua các lần xóc mạnh mà cảm biến ghi nhận trong chuyến đi.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Download & Android 13 Installation Guide (True sequence: numbered 1..4) -->
+    <section class="install-band" id="cai-dat" aria-labelledby="install-title">
+      <div class="wrap install-grid">
+        <div class="install-box">
+          <h2 id="install-title">Tải và cài đặt APK trên Android 13</h2>
+          <p class="section-intro">StreetEye được phân phối trực tiếp dưới dạng tệp APK độc lập cho máy chạy Android 13 (API 33) trở lên, kết nối trực tiếp tới máy chủ API công khai.</p>
+
+          <div class="download-panel">
+            <div class="download-summary">
+              <strong data-apk-filename>StreetEye-v1.0.0-android13.apk</strong>
+              <p>
+                Phiên bản <span data-release-version>v1.0.0+1</span> ·
+                <span data-target-android>Android 13 (API 33)</span> ·
+                <span data-apk-size>Đang cập nhật sau bản build release</span>
+              </p>
+              <p class="sha-line" data-apk-sha-row hidden>SHA-256: <code data-apk-sha></code></p>
+            </div>
+            <div class="download-actions">
+              <a class="button primary" data-apk-cta href="#cai-dat">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+                <span data-apk-cta-label>Tải APK v1.0.0+1</span>
+              </a>
+              <a class="text-link" data-link-github-mobile href="https://github.com/HCMUT-StreetEye-MobileApp/StreetEye-mobile" target="_blank" rel="noopener noreferrer">
+                Xem mã nguồn trên GitHub
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <ol class="install-steps">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Tải tệp APK về điện thoại Android</h3>
+              <p>Nhấn nút tải phía bên trái để lưu tệp <code>.apk</code> vào thư mục <strong>Tải xuống (Downloads)</strong> trên thiết bị.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Cho phép cài từ nguồn không xác định (Android 13)</h3>
+              <p>Chạm vào tệp vừa tải. Khi Android 13 hiện cảnh báo bảo mật, chọn <strong>Cài đặt</strong> → bật <strong>Cho phép từ nguồn này</strong> cho trình duyệt hoặc ứng dụng Tệp, rồi quay lại nhấn <strong>Cài đặt</strong>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Cấp quyền Vị trí và Thông báo</h3>
+              <p>Khi mở ứng dụng lần đầu, cấp quyền <strong>Vị trí khi dùng ứng dụng</strong> và quyền <strong>Thông báo</strong> (bắt buộc trên Android 13 để chạy cảnh báo giọng nói ổn định khi tắt màn hình).</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">4</span>
+            <div>
+              <h3>Chọn tuyến và trải nghiệm ngay</h3>
+              <p>Không cần đăng nhập để tìm đường, xem ghim nguy hiểm và nhận cảnh báo. Chọn nhanh tuyến mẫu <strong>ĐH Bách khoa – Cơ sở 1</strong> hoặc <strong>ĐHQG TP.HCM</strong> để kiểm tra ngay.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- User Feedback Channel & Design Case Study Links -->
+    <section class="wrap feedback-grid" id="phan-hoi" aria-labelledby="feedback-title">
+      <div>
+        <h2 id="feedback-title">Gửi phản hồi sau khi dùng thử</h2>
+        <p class="section-intro">Mọi góp ý về độ rõ của giọng đọc cảnh báo, vị trí nút bấm khi đi xe máy, lỗi bản đồ hay thời điểm hiện thẻ mốc ngã rẽ đều được nhóm tổng hợp để cải tiến bản phát hành kế tiếp.</p>
+        <div class="actions">
+          <a class="button primary" data-feedback-form-cta href="https://github.com/HCMUT-StreetEye-MobileApp/StreetEye-mobile/issues/new" target="_blank" rel="noopener noreferrer">
+            Gửi phản hồi qua GitHub Issues
+          </a>
+          <a class="button secondary" data-link-github-issues href="https://github.com/HCMUT-StreetEye-MobileApp/StreetEye-mobile/issues/new" target="_blank" rel="noopener noreferrer">
+            Báo lỗi kỹ thuật trên GitHub
+          </a>
+        </div>
+        <p class="pending-note" data-feedback-form-hint>
+          Chưa gắn link Google Form khảo sát người dùng — đang mở kênh thay thế qua GitHub Issues (cập nhật tại <code>feedbackFormUrl</code> trong <code>release-config.js</code>).
+        </p>
+      </div>
+
+      <aside class="reference-card" aria-labelledby="ref-title">
+        <h3 id="ref-title">Tài liệu thiết kế &amp; mã nguồn</h3>
+        <p>Đối chiếu đầy đủ từ nghiên cứu người dùng, bản thiết kế giao diện v0.3 đến mã nguồn ứng dụng Android của nhóm CO3043 – HCMUT.</p>
+        <ul class="ref-links">
+          <li>
+            <a class="text-link" data-link-figma href="https://www.figma.com/proto/skGtZoREBpTuVq56LU25aM/StreetEye-UI-draft?page-id=0%3A1&amp;node-id=17-1410&amp;starting-point-node-id=17%3A1410" target="_blank" rel="noopener noreferrer">
+              Trải nghiệm prototype Figma v0.3
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="text-link" data-link-behance href="https://www.behance.net/gallery/258960639/StreetEye" target="_blank" rel="noopener noreferrer">
+              Đọc case study trên Behance
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="text-link" data-link-github-org href="https://github.com/HCMUT-StreetEye-MobileApp" target="_blank" rel="noopener noreferrer">
+              GitHub Organization HCMUT-StreetEye-MobileApp
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8"/></svg>
+            </a>
+          </li>
+        </ul>
       </aside>
     </section>
   </main>
-  <footer><div class="wrap foot"><img src="./assets/brand.png" alt="StreetEye" width="196" height="44"><span>Dự án môn Phát triển ứng dụng di động · HCMUT</span><a href="#dau-trang">Lên đầu trang <span aria-hidden="true">↑</span></a></div></footer>
+
+  <footer>
+    <div class="wrap foot">
+      <img src="./assets/brand.png" alt="StreetEye" width="196" height="44">
+      <span>Dự án môn Phát triển ứng dụng di động (CO3043) · HCMUT · Phiên bản <span data-release-version>v1.0.0+1</span></span>
+      <a href="#dau-trang">
+        Lên đầu trang
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="./release-config.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

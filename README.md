@@ -1,9 +1,18 @@
-# StreetEye
+# StreetEye Landing Page (Assignment 3 Release)
 
-Landing page giới thiệu bản mẫu StreetEye cho người dùng. Mở `index.html` để xem trên máy. Trang dùng HTML, CSS và tài nguyên trong `assets/`.
+Trang giới thiệu và phân phối bản APK Android 13 cho ứng dụng **StreetEye** (GitHub Pages tĩnh — mở trực tiếp `index.html`, không cần bước build).
 
-## Nguồn và công cụ
+## Cấu hình dữ liệu phát hành tập trung
 
-Logo, slogan, bốn màn hình ứng dụng và nền bản đồ lấy từ [Figma StreetEye của nhóm](https://www.figma.com/design/skGtZoREBpTuVq56LU25aM/StreetEye-UI-draft?node-id=11-707). Thông tin thử nghiệm dựa trên phản hồi nhóm thu thập và phiên bản thiết kế v0.3. Phông Be Vietnam Pro đi kèm [giấy phép SIL Open Font License](assets/font-license.txt).
+Mọi thông tin chờ cập nhật trước khi nộp bản cuối cùng đều nằm tập trung tại **`release-config.js`**:
+- `version`, `releaseDate`, `apkFileName`, `apkFileSize`, `apkSha256`
+- `apkDownloadUrl`: link tải trực tiếp tệp APK Android 13 (khi để rỗng sẽ tự trỏ tới trang GitHub Releases kèm thông báo rõ ràng)
+- `feedbackFormUrl`: link Google Form khảo sát người dùng thử nghiệm (mặc định mở GitHub Issues khi chưa gắn form)
+- `screenshots`: 4 slot ảnh chụp màn hình APK thật (`routePreview`, `heroNavigation`, `quickFlag`, `postRide`). Thả ảnh chụp thiết bị thật vào `assets/apk/`, cập nhật `realSrc` và đổi `isRealApk: true`.
 
-Nhóm sử dụng Codex để chuyển các tài liệu và thiết kế đã có thành bố cục landing page, viết HTML/CSS và kiểm tra hiển thị ở nhiều kích thước màn hình.
+## Xem nhanh trên máy
+
+```bash
+python -m http.server 8090
+```
+Sau đó mở `http://localhost:8090`.
